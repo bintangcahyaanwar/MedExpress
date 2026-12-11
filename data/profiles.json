@@ -1,0 +1,6 @@
+[
+  {"fullName": "Budi Santoso", "phoneNumber": "081234567890", "birthDate": "1995-03-14", "gender": "Male", "bloodType": "O", "UserId": 1},
+  {"fullName": "Siti Rahma", "phoneNumber": "085678123456", "birthDate": "1998-07-22", "gender": "Female", "bloodType": "A", "UserId": 2},
+  {"fullName": "Andi Pratama", "phoneNumber": "087812345678", "birthDate": "1990-11-05", "gender": "Male", "bloodType": "B", "UserId": 3},
+  {"fullName": "Admin MedExpress", "phoneNumber": "081200000000", "birthDate": "1992-01-01", "gender": "Female", "bloodType": "AB", "UserId": 4}
+]

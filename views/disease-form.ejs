@@ -1,0 +1,44 @@
+<%- include('partials/header') %>
+
+<section class="panel">
+  <h1><%= mode === 'add' ? 'Tambah Penyakit' : 'Edit Penyakit' %></h1>
+
+  <form method="POST" action="<%= mode === 'add' ? '/diseases/add' : '/diseases/' + disease.id + '/edit' %>" class="form">
+    <label>Nama penyakit
+      <input type="text" name="name" value="<%= disease.name || '' %>">
+    </label>
+    <label>Deskripsi
+      <textarea name="description" rows="4"><%= disease.description || '' %></textarea>
+    </label>
+    <label>Level
+      <input type="number" name="level" min="1" value="<%= disease.level || '' %>">
+    </label>
+    <label>Gejala utama
+      <select name="SymtompId">
+        <option value="">Pilih gejala</option>
+        <% symtoms.forEach(symtom => { %>
+          <option value="<%= symtom.id %>" <%= String(disease.SymtompId) === String(symtom.id) ? 'selected' : '' %>><%= symtom.name %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <% if (mode === 'add') { %>
+      <fieldset>
+        <legend>Treatment</legend>
+        <% treatments.forEach(treatment => { %>
+          <label class="check">
+            <input type="checkbox" name="TreatmentIds" value="<%= treatment.id %>" <%= selected.includes(treatment.id) ? 'checked' : '' %>>
+            <%= treatment.name %> (<%= treatment.category %>) - <%= helper.formatRupiah(treatment.price) %>
+          </label>
+        <% }) %>
+      </fieldset>
+    <% } %>
+
+    <div class="card-actions">
+      <button class="btn" type="submit"><%= mode === 'add' ? 'Simpan penyakit' : 'Simpan perubahan' %></button>
+      <a class="btn btn-ghost" href="/diseases">Batal</a>
+    </div>
+  </form>
+</section>
+
+<%- include('partials/footer') %>

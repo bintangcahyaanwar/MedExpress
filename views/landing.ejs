@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <h1>Kenali penyakit, pahami gejalanya, dan ketahui biaya perawatannya.</h1>
+  <p>MedExpress mencatat penyakit lengkap dengan gejala dan treatment yang dibutuhkan. Dari satu halaman, Anda bisa melihat rincian perawatan dan mengunduh invoice biayanya dalam bentuk PDF.</p>
+  <div class="actions">
+    <% if (user) { %>
+      <a class="btn" href="/diseases">Lihat daftar penyakit</a>
+    <% } else { %>
+      <a class="btn" href="/register">Daftar sebagai pasien</a>
+      <a class="btn btn-ghost" href="/login">Login</a>
+    <% } %>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <h2>Penyakit dan gejala</h2>
+    <p>Setiap penyakit memiliki level dan terhubung dengan gejala utamanya.</p>
+  </div>
+  <div class="feature">
+    <h2>Treatment dan status</h2>
+    <p>Satu penyakit bisa punya banyak treatment, lengkap dengan kategori, harga, dan statusnya.</p>
+  </div>
+  <div class="feature">
+    <h2>Invoice PDF</h2>
+    <p>Total biaya treatment langsung dibuat menjadi invoice yang siap diunduh.</p>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

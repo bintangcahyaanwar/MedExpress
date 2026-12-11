@@ -1,0 +1,8 @@
+[
+  { "name": "Konsultasi Dokter Umum", "category": "Konsultasi", "instructions": "Konsultasi langsung dengan dokter umum selama 15-30 menit.", "price": 75000 },
+  { "name": "Paracetamol 500 mg", "category": "Obat", "instructions": "Diminum 3 kali sehari setelah makan bila demam atau nyeri.", "price": 15000 },
+  { "name": "Sirup Obat Batuk", "category": "Obat", "instructions": "Diminum 3 kali sehari, 1 sendok makan setiap kali minum.", "price": 25000 },
+  { "name": "Cek Laboratorium Darah", "category": "Pemeriksaan", "instructions": "Puasa 8 jam sebelum pengambilan sampel darah.", "price": 120000 },
+  { "name": "Terapi Uap Nebulizer", "category": "Terapi", "instructions": "Dilakukan 15 menit di klinik sesuai arahan dokter.", "price": 80000 },
+  { "name": "Terapi Fisik Sendi", "category": "Terapi", "instructions": "Dilakukan 2 kali seminggu dengan fisioterapis.", "price": 150000 }
+]

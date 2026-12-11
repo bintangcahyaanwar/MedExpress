@@ -1,0 +1,44 @@
+<%- include('partials/header') %>
+
+<section class="panel">
+  <h1>Register</h1>
+  <p class="muted">Buat akun pasien MedExpress.</p>
+
+  <form method="POST" action="/register" class="form">
+    <label>Email
+      <input type="text" name="email" value="<%= values.email || '' %>" placeholder="nama@email.com">
+    </label>
+    <label>Password
+      <input type="password" name="password" placeholder="Minimal 8 karakter">
+    </label>
+    <label>Nama lengkap
+      <input type="text" name="fullName" value="<%= values.fullName || '' %>">
+    </label>
+    <label>Nomor telepon
+      <input type="text" name="phoneNumber" value="<%= values.phoneNumber || '' %>" placeholder="Hanya angka, contoh 08123456789">
+    </label>
+    <label>Tanggal lahir
+      <input type="date" name="birthDate" value="<%= values.birthDate || '' %>">
+    </label>
+    <label>Gender
+      <select name="gender">
+        <option value="">Pilih gender</option>
+        <option value="Male" <%= values.gender === 'Male' ? 'selected' : '' %>>Laki-laki</option>
+        <option value="Female" <%= values.gender === 'Female' ? 'selected' : '' %>>Perempuan</option>
+      </select>
+    </label>
+    <label>Golongan darah
+      <select name="bloodType">
+        <option value="">Pilih golongan darah</option>
+        <% ['A', 'B', 'AB', 'O'].forEach(type => { %>
+          <option value="<%= type %>" <%= values.bloodType === type ? 'selected' : '' %>><%= type %></option>
+        <% }) %>
+      </select>
+    </label>
+    <button class="btn" type="submit">Register</button>
+  </form>
+
+  <p class="muted">Sudah punya akun? <a href="/login">Login</a></p>
+</section>
+
+<%- include('partials/footer') %>

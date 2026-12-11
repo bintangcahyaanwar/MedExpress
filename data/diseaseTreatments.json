@@ -1,0 +1,12 @@
+[
+  { "status": "Completed", "DiseaseId": 1, "TreatmentId": 1 },
+  { "status": "Completed", "DiseaseId": 1, "TreatmentId": 2 },
+  { "status": "Active", "DiseaseId": 2, "TreatmentId": 1 },
+  { "status": "Active", "DiseaseId": 2, "TreatmentId": 3 },
+  { "status": "Scheduled", "DiseaseId": 2, "TreatmentId": 5 },
+  { "status": "Active", "DiseaseId": 3, "TreatmentId": 2 },
+  { "status": "Scheduled", "DiseaseId": 4, "TreatmentId": 1 },
+  { "status": "Scheduled", "DiseaseId": 4, "TreatmentId": 4 },
+  { "status": "Active", "DiseaseId": 5, "TreatmentId": 5 },
+  { "status": "Scheduled", "DiseaseId": 6, "TreatmentId": 6 }
+]

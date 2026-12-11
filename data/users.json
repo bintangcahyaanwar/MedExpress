@@ -1,0 +1,6 @@
+[
+  {"email": "budi@mail.com", "password": "budi12345", "role": "Patient"},
+  {"email": "siti@mail.com", "password": "siti12345", "role": "Patient"},
+  {"email": "andi@mail.com", "password": "andi12345", "role": "Patient"},
+  {"email": "admin@mail.com", "password": "admin12345", "role": "Admin"}
+]

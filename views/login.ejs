@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+
+<section class="panel">
+  <h1>Login</h1>
+  <p class="muted">Masuk untuk melihat dan mengelola data penyakit.</p>
+
+  <form method="POST" action="/login" class="form">
+    <label>Email
+      <input type="text" name="email" value="<%= email %>" placeholder="nama@email.com">
+    </label>
+    <label>Password
+      <input type="password" name="password">
+    </label>
+    <button class="btn" type="submit">Login</button>
+  </form>
+
+  <p class="muted">Belum punya akun? <a href="/register">Register</a></p>
+</section>
+
+<%- include('partials/footer') %>

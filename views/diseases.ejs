@@ -1,0 +1,108 @@
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div>
+    <h1>Daftar Penyakit</h1>
+  </div>
+  <% if (isAdmin) { %>
+    <a class="btn" href="/diseases/add">Tambah penyakit</a>
+  <% } %>
+</section>
+
+<form class="toolbar" method="GET" action="/diseases">
+  <input type="text" name="search" value="<%= search %>" placeholder="Cari nama penyakit">
+  <select name="sort">
+    <option value="">Urutan default</option>
+    <option value="asc" <%= sort === 'asc' ? 'selected' : '' %>>Level Terendah</option>
+    <option value="desc" <%= sort === 'desc' ? 'selected' : '' %>>Level Tertinggi</option>
+  </select>
+  <button class="btn" type="submit">Terapkan</button>
+</form>
+
+<% if (diseases.length === 0) { %>
+  <p class="empty">Tidak ada penyakit yang cocok.<% if (isAdmin) { %> <a href="/diseases/add">Tambah penyakit baru</a>.<% } %></p>
+<% } %>
+
+<% diseases.forEach(disease => { %>
+  <article class="card">
+    <div class="card-head">
+      <h2><%= disease.name %></h2>
+      <span class="level">Level <%= disease.level %></span>
+    </div>
+
+    <p><%= disease.description %></p>
+
+    <dl class="meta">
+      <div>
+        <dt>Gejala</dt>
+        <dd><%= disease.Symtom?.name || '-' %></dd>
+      </div>
+      <div>
+        <dt>Ditambahkan oleh</dt>
+        <dd><%= disease.User?.Profile?.fullName || disease.User?.email || '-' %></dd>
+      </div>
+    </dl>
+
+    <% if (disease.Treatments.length > 0) { %>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Treatment</th>
+              <th>Kategori</th>
+              <th>Status</th>
+              <th class="num">Harga</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% disease.Treatments.forEach(treatment => { %>
+              <tr>
+                <td><%= treatment.name %></td>
+                <td><%= treatment.category %></td>
+                <td>
+                  <% if (isAdmin) { %>
+                    <form method="POST" action="/diseases/<%= disease.id %>/treatments/<%= treatment.id %>/status" style="display:inline-block; margin:0;">
+                      <select
+                        name="status"
+                        onchange="this.form.submit()"
+                        class="status status-<%= treatment.DiseaseTreatment.status.toLowerCase() %>"
+                        style="cursor:pointer; border:none; appearance:none; -webkit-appearance:none; padding-right:8px;"
+                      >
+                        <% ['Scheduled', 'Active', 'Completed'].forEach(st => { %>
+                          <option value="<%= st %>" <%= treatment.DiseaseTreatment.status === st ? 'selected' : '' %>><%= st %></option>
+                        <% }) %>
+                      </select>
+                    </form>
+                  <% } else { %>
+                    <span class="status status-<%= treatment.DiseaseTreatment.status.toLowerCase() %>"><%= treatment.DiseaseTreatment.status %></span>
+                  <% } %>
+                </td>
+                <td class="num"><%= helper.formatRupiah(treatment.price) %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">Total</td>
+              <td class="num"><%= helper.formatRupiah(disease.totalPrice()) %></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    <% } else { %>
+      <p class="muted">Belum ada treatment untuk penyakit ini.</p>
+    <% } %>
+
+    <div class="card-actions">
+      <a class="btn btn-small" href="/diseases/<%= disease.id %>/invoice">Unduh invoice</a>
+      <% if (isAdmin) { %>
+        <a class="btn btn-small btn-ghost" href="/diseases/<%= disease.id %>/edit">Edit</a>
+        <form method="POST" action="/diseases/<%= disease.id %>/delete" onsubmit="return confirm('Yakin ingin menghapus penyakit ini?')">
+          <button class="btn btn-small btn-danger" type="submit">Hapus</button>
+        </form>
+      <% } %>
+    </div>
+  </article>
+<% }) %>
+
+<%- include('partials/footer') %>

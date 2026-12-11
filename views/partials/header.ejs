@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | MedExpress</title>
+  <style>
+    :root {
+      --ink: #16313a;
+      --muted: #5d7279;
+      --bg: #f4f7f7;
+      --surface: #ffffff;
+      --line: #d6e0e2;
+      --primary: #0b6b6b;
+      --primary-dark: #084f4f;
+      --danger: #b3261e;
+      --success: #1b6e3c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; margin: 0 0 .5rem; }
+    h1 { font-size: 1.9rem; }
+    h2 { font-size: 1.25rem; }
+    a { color: var(--primary); }
+    .muted { color: var(--muted); }
+
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .9rem 1.5rem; background: var(--surface); border-bottom: 1px solid var(--line);
+    }
+    .brand { font-family: Georgia, serif; font-size: 1.35rem; font-weight: 700; color: var(--primary); text-decoration: none; }
+    .topbar nav { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .topbar nav a { text-decoration: none; color: var(--ink); }
+    .topbar nav a:hover { color: var(--primary); }
+    .nav-cta { background: var(--primary); color: #fff !important; padding: .35rem .9rem; border-radius: 6px; }
+    .who { color: var(--muted); font-size: .9rem; }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    .footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 1.5rem; }
+
+    .hero { padding: 2.5rem 0 2rem; max-width: 680px; }
+    .hero h1 { font-size: 2.4rem; }
+    .hero p { font-size: 1.1rem; color: var(--muted); }
+    .actions { display: flex; gap: .75rem; margin-top: 1.25rem; flex-wrap: wrap; }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem 1.25rem; }
+    .feature p { margin: 0; color: var(--muted); }
+
+    .btn {
+      display: inline-block; border: 1px solid var(--primary); background: var(--primary); color: #fff;
+      padding: .55rem 1.1rem; border-radius: 6px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+    }
+    .btn:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #7cc4c4; outline-offset: 2px; }
+    .btn-ghost { background: transparent; color: var(--primary); }
+    .btn-ghost:hover { background: #e3f0f0; color: var(--primary-dark); }
+    .btn-danger { background: var(--danger); border-color: var(--danger); }
+    .btn-danger:hover { background: #8c1d18; border-color: #8c1d18; }
+    .btn-small { padding: .3rem .75rem; font-size: .9rem; }
+
+    .alert { padding: .8rem 1rem; border-radius: 6px; margin-bottom: 1.25rem; border: 1px solid; }
+    .alert ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+    .alert-success { background: #e6f4ea; border-color: #a8d5b5; color: var(--success); }
+    .alert-error { background: #fdecea; border-color: #f2b8b5; color: var(--danger); }
+
+    .panel {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1.75rem;
+    }
+    .form { display: grid; gap: 1rem; margin: 1.25rem 0; }
+    .form label { display: grid; gap: .3rem; font-weight: 600; font-size: .95rem; }
+    input[type=text], input[type=password], input[type=number], input[type=date], select, textarea {
+      width: 100%; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: #fff; color: var(--ink);
+    }
+    fieldset { border: 1px solid var(--line); border-radius: 6px; padding: .75rem 1rem; display: grid; gap: .5rem; }
+    legend { font-weight: 600; padding: 0 .4rem; }
+    .form label.check { display: flex; gap: .5rem; align-items: flex-start; font-weight: 400; }
+
+    .page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .page-head p { margin: 0; }
+    .toolbar { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .toolbar input[type=text] { flex: 1 1 220px; width: auto; }
+    .toolbar select { width: auto; }
+    .empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 8px; padding: 1.5rem; text-align: center; color: var(--muted); }
+
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem 1.4rem; margin-bottom: 1.25rem; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .level { background: #e3f0f0; color: var(--primary-dark); font-weight: 600; font-size: .85rem; padding: .2rem .7rem; border-radius: 999px; white-space: nowrap; }
+    .meta { display: flex; gap: 2rem; flex-wrap: wrap; margin: .75rem 0 1rem; }
+    .meta dt { font-size: .8rem; color: var(--muted); }
+    .meta dd { margin: 0; font-weight: 600; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+    th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: 600; font-size: .85rem; }
+    tfoot td { font-weight: 700; border-bottom: none; }
+    .num { text-align: right; white-space: nowrap; }
+
+    .status { font-size: .8rem; font-weight: 600; padding: .15rem .6rem; border-radius: 999px; }
+    .status-active { background: #e1effb; color: #0b4a85; }
+    .status-completed { background: #e6f4ea; color: var(--success); }
+    .status-scheduled { background: #fdf3dc; color: #8a5a00; }
+
+    .card-actions { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-top: 1rem; }
+    .card-actions form { margin: 0; }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.5rem; }
+      .hero h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">MedExpress</a>
+    <nav>
+      <% if (user) { %>
+        <a href="/diseases">Penyakit</a>
+        <span class="who"><%= user.email %></span>
+        <a href="/logout">Logout</a>
+      <% } else { %>
+        <a href="/login">Login</a>
+        <a class="nav-cta" href="/register">Register</a>
+      <% } %>
+    </nav>
+  </header>
+  <main class="container">
+    <%- include('alerts') %>

@@ -1,0 +1,8 @@
+[
+  {"name": "Influenza", "description": "Infeksi virus pada saluran pernapasan yang menyebabkan demam, pilek, dan badan lemas.", "level": 2, "SymtompId": 1, "UserId": 4},
+  {"name": "Bronkitis", "description": "Peradangan pada saluran bronkus yang ditandai batuk berdahak berkepanjangan.", "level": 3, "SymtompId": 2, "UserId": 4},
+  {"name": "Migrain", "description": "Sakit kepala berdenyut di satu sisi yang sering disertai mual dan sensitif terhadap cahaya.", "level": 2, "SymtompId": 3, "UserId": 4},
+  {"name": "Gastritis", "description": "Peradangan pada lapisan lambung yang dapat memicu mual dan nyeri ulu hati.", "level": 2, "SymtompId": 4, "UserId": 4},
+  {"name": "Asma", "description": "Penyempitan saluran napas yang menyebabkan sesak napas dan mengi.", "level": 4, "SymtompId": 6, "UserId": 4},
+  {"name": "Artritis", "description": "Peradangan pada sendi yang menimbulkan nyeri, kaku, dan bengkak.", "level": 3, "SymtompId": 5, "UserId": 4}
+]
